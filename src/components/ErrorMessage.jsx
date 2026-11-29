@@ -1,6 +1,5 @@
 // Title for each error type created in utils/api.js
 const TITLES = {
-  config: "Setup problem",
   offline: "You're offline",
   timeout: "Request timed out",
   network: "Connection problem",
@@ -11,7 +10,8 @@ const TITLES = {
 
 function ErrorMessage({ error, onRetry }) {
   const title = TITLES[error?.type] || "Something went wrong";
-  const message = error?.message || "An unexpected error happened. Please try again.";
+  const message =
+    error?.message || "An unexpected error happened. Please try again.";
 
   // Retrying a missing item makes no sense
   const canRetry = onRetry && error?.type !== "notfound";
@@ -23,6 +23,10 @@ function ErrorMessage({ error, onRetry }) {
     >
       <h2 className="font-display text-xl font-bold text-red-500">{title}</h2>
       <p className="mt-2 text-muted">{message}</p>
+      <p className="mt-2 text-muted">{message}</p>
+      {error?.detail && (
+        <p className="mt-2 text-xs text-muted">Details: {error.detail}</p>
+      )}
 
       {canRetry && (
         <button

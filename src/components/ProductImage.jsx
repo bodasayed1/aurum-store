@@ -1,19 +1,33 @@
 import { useState } from "react";
 
-// Shows a text fallback if the image is missing or fails to load
+const MAX_RETRIES = 3;
+
 function ProductImage({ src, alt, className = "" }) {
+  const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
     return <span className="text-sm text-neutral-500">Image unavailable</span>;
   }
 
+  const handleError = () => {
+    if (attempt >= MAX_RETRIES) {
+      setFailed(true);
+      return;
+    }
+    // Wait a second, then try loading the image again
+    setTimeout(() => setAttempt((current) => current + 1), 1000);
+  };
+
+  // The ?retry value forces the browser to ask again
+  const finalSrc = attempt ? `${src}?retry=${attempt}` : src;
+
   return (
     <img
-      src={src}
+      src={finalSrc}
       alt={alt}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onError={handleError}
       className={className}
     />
   );
