@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Light theme colors (warm cream + deep gold) */
+:root {
+  --bg: #faf7f0;
+  --card: #ffffff;
+  --fg: #1c1917;
+  --muted: #6b6254;
+  --line: #e8e0cc;
+  --gold: #8f7014;
+}
+
+/* Dark theme colors (black + gold) */
+.dark {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --fg: #f5f5f4;
+  --muted: #a1a1aa;
+  --line: #2a2a2a;
+  --gold: #d4af37;
+}
+
+/* Turn the variables into Tailwind classes: bg-bg, bg-card, text-fg, text-muted, border-line, text-gold */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+}
+
+/* Colors and fonts that stay the same in both themes */
+@theme {
+  --color-gold-solid: #d4af37;
+  --color-gold-light: #f3d98b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-fg antialiased transition-colors duration-300;
+  }
+}
