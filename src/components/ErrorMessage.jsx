@@ -23,7 +23,6 @@ function ErrorMessage({ error, onRetry }) {
     >
       <h2 className="font-display text-xl font-bold text-red-500">{title}</h2>
       <p className="mt-2 text-muted">{message}</p>
-      <p className="mt-2 text-muted">{message}</p>
       {error?.detail && (
         <p className="mt-2 text-xs text-muted">Details: {error.detail}</p>
       )}
