@@ -1,5 +1,5 @@
 // Base URL comes from the .env file (never hard-code it)
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const BASE_URL = "https://fakestoreapi.com";
 const TIMEOUT_MS = 10000;
 
 // Friendly messages for common HTTP status codes
@@ -30,10 +30,16 @@ export class ApiError extends Error {
 // One function that handles every request and every kind of failure
 async function request(path, signal) {
   if (!BASE_URL) {
-    throw new ApiError("API address is missing. Check your .env file.", "config");
+    throw new ApiError(
+      "API address is missing. Check your .env file.",
+      "config",
+    );
   }
   if (!navigator.onLine) {
-    throw new ApiError("You are offline. Check your internet connection.", "offline");
+    throw new ApiError(
+      "You are offline. Check your internet connection.",
+      "offline",
+    );
   }
 
   // Our own controller lets us add a timeout and still support outside cancelling
@@ -49,12 +55,16 @@ async function request(path, signal) {
   signal?.addEventListener("abort", forwardAbort);
 
   try {
-    const response = await fetch(`${BASE_URL}${path}`, { signal: controller.signal });
+    const response = await fetch(`${BASE_URL}${path}`, {
+      signal: controller.signal,
+    });
 
     // HTTP errors (404, 500, ...)
     if (!response.ok) {
       const type = response.status === 404 ? "notfound" : "http";
-      const message = STATUS_MESSAGES[response.status] || `Request failed (${response.status}).`;
+      const message =
+        STATUS_MESSAGES[response.status] ||
+        `Request failed (${response.status}).`;
       throw new ApiError(message, type, response.status);
     }
 
@@ -72,13 +82,19 @@ async function request(path, signal) {
 
     if (error.name === "AbortError") {
       if (timedOut) {
-        throw new ApiError("The request took too long. Please try again.", "timeout");
+        throw new ApiError(
+          "The request took too long. Please try again.",
+          "timeout",
+        );
       }
       throw error; // cancelled on purpose, useFetch ignores it
     }
 
     // fetch only throws a TypeError when the network fails
-    throw new ApiError("Network problem. Please check your connection.", "network");
+    throw new ApiError(
+      "Network problem. Please check your connection.",
+      "network",
+    );
   } finally {
     clearTimeout(timeoutId);
     signal?.removeEventListener("abort", forwardAbort);
